@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+</head>
+<body>
+    <div class="container">
+      <h1 id="nombre">Nombre</h1>
+      <h2 id="tipo">Tipo</h2>
+      <h3 id="descripcion">COLOR - FECHA</h3>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function(){
+
+        let parametros = new URLSearchParams(location.search)
+        let idbuscado = parametros.get('id')
+
+        document.querySelector("#nombre").innerHTML = idbuscado
+
+        function obtenerDatos(){
+          const datos = new FormData()
+          datos.append("operacion", "buscarId")
+          datos.append("id", idbuscado)
+
+          fetch(`../../app/controllers/mascota.controller.php`, {
+            method: 'POST',
+            body: datos
+          })
+          .then(response => response.json())
+          .then(data => {
+            document.querySelector("#nombre").innerHTML = data.nombre
+            document.querySelector("#tipo").innerHTML = data.tipo
+            document.querySelector("#descripcion").innerHTML = data.descripcion
+          })
+          .catch(e => { console.error(e) })
+        }
+
+        obtenerDatos(idbuscado)
+      })
+    </script>
+</body>
+</html>
